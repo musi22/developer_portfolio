@@ -1,40 +1,44 @@
 import React from "react";
 import Link from "next/link";
-import { AlertOctagon, ArrowLeft, Terminal, ShieldAlert } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { ArrowLeft } from "lucide-react";
 
-export default function NotFound() {
+export default function NotFoundPage() {
   return (
-    <div className="min-h-screen bg-[#050607] text-[#F4F4F5] flex flex-col items-center justify-center p-6 command-grid font-mono">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0B0D10]/95 p-8 shadow-2xl backdrop-blur-xl text-center">
-        <div className="w-12 h-12 rounded-xl bg-[#F87171]/10 border border-[#F87171]/30 flex items-center justify-center text-[#F87171] mx-auto mb-5">
-          <ShieldAlert className="w-6 h-6" />
-        </div>
-
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#F87171]/10 border border-[#F87171]/20 text-[#F87171] text-xs font-semibold uppercase tracking-wider mb-3">
-          Error 404 // Route Unreachable
-        </div>
-
-        <h1 className="text-2xl font-bold text-white mb-2">
-          Target Node Missing
+    <section className="py-24">
+      <Container className="max-w-2xl text-center">
+        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+          HTTP 404
+        </p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          Page not found
         </h1>
-
-        <p className="text-xs text-[#989CA5] font-sans leading-relaxed mb-6">
-          The requested system route does not exist or has been relocated within the state machine.
+        <p className="mt-3 text-base text-[var(--text-secondary)]">
+          The route you requested does not exist or has moved to a verified portfolio section.
         </p>
 
-        <div className="p-3 rounded-lg bg-[#050607] border border-white/5 text-[11px] text-[#656A74] text-left mb-6 font-mono">
-          <div>$ ping target_endpoint</div>
-          <div className="text-[#F87171]">&gt; 404 Not Found: packet dropped</div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-primary-ink)]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Return Home</span>
+          </Link>
+          <Link
+            href="/projects"
+            className="inline-flex min-h-11 items-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)]"
+          >
+            Projects
+          </Link>
+          <Link
+            href="/open-source"
+            className="inline-flex min-h-11 items-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)]"
+          >
+            Open Source
+          </Link>
         </div>
-
-        <Link
-          href="/"
-          className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#61F4DE] hover:bg-[#4ee6ce] text-[#050607] text-xs font-semibold transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Return to Command Core</span>
-        </Link>
-      </div>
-    </div>
+      </Container>
+    </section>
   );
 }
