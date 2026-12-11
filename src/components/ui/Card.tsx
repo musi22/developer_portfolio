@@ -5,9 +5,8 @@ export function Card({
   children,
   className,
   interactive = false,
-}: {
-  children: React.ReactNode;
-  className?: string;
+  ...props
+}: React.HTMLAttributes<HTMLDivElement> & {
   interactive?: boolean;
 }) {
   return (
@@ -18,6 +17,7 @@ export function Card({
           "transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-card-hover)]",
         className
       )}
+      {...props}
     >
       {children}
     </div>
