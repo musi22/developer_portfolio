@@ -1,35 +1,49 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import React from "react";
-import CommandNavbar from "@/components/navigation/CommandNavbar";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
-describe("CommandNavbar Component", () => {
-  it("renders the RS monogram brand link pointing to root", () => {
-    render(<CommandNavbar />);
-    const brandLink = screen.getByText("RS").closest("a");
-    expect(brandLink).toHaveAttribute("href", "/");
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+}));
+
+describe("SiteHeader Navigation & Theme Toggle", () => {
+  it("renders all primary desktop navigation links and Resume CTA", () => {
+    render(
+      <ThemeProvider>
+        <SiteHeader />
+      </ThemeProvider>
+    );
+
+    expect(screen.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /projects/i })).toHaveAttribute("href", "/projects");
+    expect(screen.getByRole("link", { name: /open source/i })).toHaveAttribute(
+      "href",
+      "/open-source"
+    );
+    expect(screen.getByRole("link", { name: /writing/i })).toHaveAttribute("href", "/writing");
+    expect(screen.getByRole("link", { name: /about/i })).toHaveAttribute("href", "/about");
+    expect(screen.getByRole("link", { name: /contact/i })).toHaveAttribute("href", "/contact");
+    expect(screen.getByRole("link", { name: /resume/i })).toHaveAttribute("href", "/resume.pdf");
   });
 
-  it("renders primary navigation links", () => {
-    render(<CommandNavbar />);
-    expect(screen.getByText("Work")).toHaveAttribute("href", "/#work");
-    expect(screen.getByText("Engineering")).toHaveAttribute("href", "/#engineering");
-    expect(screen.getByText("About")).toHaveAttribute("href", "/#about");
-    expect(screen.getByText("Contact")).toHaveAttribute("href", "/#contact");
-  });
+  it("toggles mobile drawer and switches dark/light theme", () => {
+    render(
+      <ThemeProvider>
+        <SiteHeader />
+      </ThemeProvider>
+    );
 
-  it("includes the resume download action with download attribute", () => {
-    render(<CommandNavbar />);
-    const resumeLinks = screen.getAllByRole("link", { name: /résumé/i });
-    expect(resumeLinks.length).toBeGreaterThan(0);
-    expect(resumeLinks[0]).toHaveAttribute("href", "/resume.pdf");
-    expect(resumeLinks[0]).toHaveAttribute("download");
-  });
+    const menuButton = screen.getByRole("button", { name: /open menu/i });
+    fireEvent.click(menuButton);
+    expect(screen.getByRole("button", { name: /close menu/i })).toBeInTheDocument();
 
-  it("toggles mobile menu on button click", () => {
-    render(<CommandNavbar />);
-    const toggleButton = screen.getByLabelText(/open menu/i);
-    fireEvent.click(toggleButton);
-    expect(screen.getByLabelText(/close menu/i)).toBeInTheDocument();
+    const themeButton = screen.getByRole("button", { name: /switch to light mode/i });
+    fireEvent.click(themeButton);
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(
+      screen.getByRole("button", { name: /switch to dark mode/i })
+    ).toBeInTheDocument();
   });
 });

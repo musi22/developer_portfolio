@@ -18,16 +18,13 @@ const NAV_ITEMS = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const mobileOpen = openForPath === pathname;
 
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") setOpenForPath(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -88,7 +85,7 @@ export function SiteHeader() {
 
             <button
               type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
+              onClick={() => setOpenForPath(mobileOpen ? null : pathname)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -118,7 +115,7 @@ export function SiteHeader() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => setOpenForPath(null)}
                     className={`flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-base font-medium ${
                       active
                         ? "bg-[var(--bg-card)] text-[var(--text-primary)]"
@@ -141,7 +138,7 @@ export function SiteHeader() {
                 </a>
                 <Link
                   href="/contact"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => setOpenForPath(null)}
                   className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent-primary)] px-3 py-2.5 text-sm font-semibold text-[var(--accent-primary-ink)]"
                 >
                   Contact

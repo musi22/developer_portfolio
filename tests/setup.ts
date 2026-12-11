@@ -2,14 +2,16 @@ import "@testing-library/jest-dom";
 import React from "react";
 import { vi } from "vitest";
 
-// Mock next/link using React.createElement (compatible with .ts files)
 vi.mock("next/link", () => ({
-  default: ({ children, href, ...props }: any) => {
+  default: ({
+    children,
+    href,
+    ...props
+  }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => {
     return React.createElement("a", { href, ...props }, children);
   },
 }));
 
-// Mock matchMedia
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: (query: string) => ({
@@ -24,7 +26,6 @@ Object.defineProperty(window, "matchMedia", {
   }),
 });
 
-// Mock IntersectionObserver
 class MockIntersectionObserver {
   observe() {}
   unobserve() {}
@@ -36,7 +37,4 @@ Object.defineProperty(window, "IntersectionObserver", {
   value: MockIntersectionObserver,
 });
 
-// Mock Canvas getContext
-HTMLCanvasElement.prototype.getContext = (() => {
-  return null;
-}) as any;
+HTMLCanvasElement.prototype.getContext = (() => null) as unknown as typeof HTMLCanvasElement.prototype.getContext;
