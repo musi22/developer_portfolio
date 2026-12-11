@@ -2,6 +2,17 @@
 
 All notable changes to Rashmi Shaw's engineering portfolio (`musi22/developer_portfolio`) are documented in this file.
 
+## [3.0.0] — Rashmi's Engineering Universe (Interactive 3D Portfolio)
+
+### Added
+- **Interactive 3D Engineering Universe (`/`)**: Built with Three.js, React Three Fiber, and Drei isolated client-side (`next/dynamic` `ssr: false`) with automatic `<WebGLFallbackView />` on unsupported/failed contexts.
+- **4-Scene Cinematic Opening Sequence:** Garage awakening (sequential lights, opening shutter, headlights), Central Avenue journey, Introduction Plaza with giant 3D block-letter **RASHMI SHAW** typography, and smooth world reveal with Skip Intro + `localStorage` persistence.
+- **Custom Low-Poly Electric Pickup Truck & Physics (`src/lib/world/physics.ts`):** Lavender/white truck with cargo server crates, RS badges, 4-wheel spin/steer, suspension pitch/roll, boost, brake, reverse, hop, AABB wall-sliding collisions, and respawn.
+- **7 Architectural Zones & Interactive Simulators:** Introduction Plaza, StreamAlpha Data Factory (with interactive Backpressure Simulator), MCPShield Security Fortress (with Policy & SSRF Checkpoint Simulator), Open Source City (live-synced GitHub PR towers), AI Agent Laboratory (with 9-node LangGraph Simulator), NIT Campus, and Contact Airport (with animated Target Roles Departure Board).
+- **Guided Tour, Mini-Map, Mobile Touch Controls, Visitor Achievements & Procedural Web Audio:** Full autopilot tour with manual takeover, click-to-fast-travel SVG mini-map (`M`), Day/Night lighting, Low/Medium/High/Auto quality presets, muted-by-default Web Audio synthesizer, and local visitor exploration achievements.
+- **Recruiter Mode (`/hire`):** Fast, animation-free executive summary view preserving direct access to Resume PDF, verified PRs, flagship systems, and contact channels.
+- **3D Documentation:** Added 11 architecture and testing guides (`WORLD_DESIGN.md`, `WORLD_MAP.md`, `VEHICLE_PHYSICS.md`, `CINEMATIC_INTRO.md`, `CAMERA_SYSTEM.md`, `ASSET_PIPELINE.md`, `ASSET_LICENSES.md`, `CONTROLS.md`, `GUIDED_TOUR.md`, `3D_PERFORMANCE.md`, `3D_TESTING.md`).
+
 ## [2.0.0] — Portfolio V2 Redesign & Verification Overhaul
 
 ### Added

@@ -1,24 +1,27 @@
-# Rashmi Shaw — Engineering Portfolio (V2)
+# Rashmi Shaw — Engineering Portfolio & 3D Universe (V3)
 
 > **Live Production Site:** [rashmishaw.vercel.app](https://rashmishaw.vercel.app)  
+> **Recruiter Mode (Fast HTML View):** [`/hire`](https://rashmishaw.vercel.app/hire)  
 > **Resume:** [`public/resume.pdf`](./public/resume.pdf)  
 > **Positioning:** Software Engineer | Backend & Distributed Systems | AI Infrastructure
 
-Portfolio and proof-of-work platform showcasing verified open-source upstream contributions, architecture-backed systems case studies, technical writing, and an engineering journal.
+**Rashmi's Engineering Universe** (*Drive. Explore. Discover.*) is an interactive 3D WebGL engineering city explored via a custom low-poly electric pickup truck, paired with a zero-animation `/hire` Recruiter Mode and deep proof-of-work routes.
 
 ---
 
 ## Architecture & Technology Stack
 
-- **Framework:** Next.js `16.5.x` (App Router, Turbopack, React 19)
+- **Framework:** Next.js `16.5.1` (App Router, Turbopack, React 19)
+- **3D Engine:** Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`), procedural TypeScript vehicle physics & Web Audio synthesizer
 - **Language:** TypeScript (strict mode)
 - **Styling & Fonts:** Tailwind CSS v4, CSS custom properties (dark-first + light mode), `Geist` & `Geist_Mono` via `next/font/google`
 - **Content & Validation:** Zod, `react-markdown`, `remark-gfm` (safe Markdown rendering without raw HTML injection)
-- **Testing:** Vitest, React Testing Library, Playwright E2E (`360px`–`1440px`)
+- **Testing:** Vitest, React Testing Library, Playwright E2E (SwiftShader WebGL + responsive `360px`–`1440px`)
 - **Deployment:** Vercel (connected to `musi22/developer_portfolio`)
 
 ### Key Routes
-- `/` — Homepage (Hero, Highlights, Featured Open Source, Selected Projects, Engineering Expertise, Recent GitHub Activity, Journey Preview, Education, Contact)
+- `/` — Interactive 3D Engineering Universe (Cinematic Garage Intro, 7 Destination Zones, Guided Tour, Mini-Map, Simulators, 2D WebGL Fallback)
+- `/hire` — Fast, zero-animation Recruiter Mode executive overview
 - `/projects` & `/projects/[slug]` — Engineering case studies, SVG architecture diagrams, and repository archive
 - `/open-source` — Filterable upstream PR & attribution dashboard backed by cached GitHub sync
 - `/journey` — *The Open Source Journey* building-in-public engineering log
