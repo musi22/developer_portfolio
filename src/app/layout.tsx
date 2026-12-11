@@ -3,8 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
+import { AppChrome } from "@/components/layout/AppChrome";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -132,14 +131,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
         <ThemeProvider>
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
+          <AppChrome>{children}</AppChrome>
         </ThemeProvider>
       </body>
     </html>

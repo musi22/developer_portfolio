@@ -8,7 +8,8 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Container } from "@/components/ui/Container";
 
 const NAV_ITEMS = [
-  { label: "Home", href: "/" },
+  { label: "3D World", href: "/" },
+  { label: "Recruiter Mode", href: "/hire" },
   { label: "Projects", href: "/projects" },
   { label: "Open Source", href: "/open-source" },
   { label: "Writing", href: "/writing" },

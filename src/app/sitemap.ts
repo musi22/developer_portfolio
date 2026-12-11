@@ -6,6 +6,7 @@ import { getAllArticles } from "@/lib/writing";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
+    { path: "/hire", priority: 0.95, changeFrequency: "weekly" as const },
     { path: "/projects", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/open-source", priority: 0.9, changeFrequency: "daily" as const },
     { path: "/journey", priority: 0.8, changeFrequency: "weekly" as const },
