@@ -1,0 +1,122 @@
+import type { GitHubProfile, GitHubRepoSummary } from "@/lib/github/types";
+
+export const FALLBACK_SYNCED_AT = "2026-12-11T06:39:00Z";
+
+export const GITHUB_PROFILE_FALLBACK: GitHubProfile = {
+  login: "musi22",
+  name: "Rashmi Shaw",
+  avatarUrl: "https://avatars.githubusercontent.com/u/175133036?v=4",
+  htmlUrl: "https://github.com/musi22",
+  bio: "Software Engineer | Backend & Distributed Systems | AI Infrastructure",
+  publicRepos: 40,
+  followers: 1,
+  following: 1,
+};
+
+export const GITHUB_REPOS_FALLBACK: GitHubRepoSummary[] = [
+  {
+    id: 1,
+    name: "StreamAlpha",
+    fullName: "musi22/StreamAlpha",
+    description:
+      "Event-driven market analytics pipeline with Redpanda/Kafka, FastAPI WebSockets, bounded backpressure queues, Redis, PostgreSQL OHLCV candles, Prometheus, and Grafana.",
+    htmlUrl: "https://github.com/musi22/StreamAlpha",
+    homepage: null,
+    language: "Python",
+    stargazersCount: 1,
+    forksCount: 0,
+    isFork: false,
+    pushedAt: "2026-08-10T21:29:38Z",
+    topics: ["fastapi", "kafka", "redpanda", "websockets", "postgresql", "redis"],
+  },
+  {
+    id: 2,
+    name: "mcpshield",
+    fullName: "musi22/mcpshield",
+    description:
+      "AI agent security gateway, deterministic policy engine, SSRF/DLP inspector, human approval interceptor, SARIF scanner CLI, and SHA-256 chained audit platform for MCP.",
+    htmlUrl: "https://github.com/musi22/mcpshield",
+    homepage: "https://mcpshield.onrender.com/",
+    language: "Python",
+    stargazersCount: 0,
+    forksCount: 0,
+    isFork: false,
+    pushedAt: "2026-09-17T22:28:28Z",
+    topics: ["mcp", "security", "fastapi", "ssrf", "sarif", "policy-engine"],
+  },
+  {
+    id: 3,
+    name: "enterprise-agent-trust-platform",
+    fullName: "musi22/enterprise-agent-trust-platform",
+    description:
+      "9-node LangGraph governed agent state machine with RBAC, tenant isolation, human approval gates, idempotency, bounded retries, and SHA-256 hash-chain evidence ledger.",
+    htmlUrl: "https://github.com/musi22/enterprise-agent-trust-platform",
+    homepage: null,
+    language: "Python",
+    stargazersCount: 1,
+    forksCount: 0,
+    isFork: false,
+    pushedAt: "2026-09-04T20:55:19Z",
+    topics: ["langgraph", "fastapi", "postgresql", "redis", "rbac", "audit-log"],
+  },
+  {
+    id: 4,
+    name: "RevenueGuard",
+    fullName: "musi22/RevenueGuard",
+    description:
+      "Event-driven revenue recovery system combining deterministic leakage detection, Expected Recovery Value scoring, LangGraph agent triage, policy guardrails, and A/B holdout testing.",
+    htmlUrl: "https://github.com/musi22/RevenueGuard",
+    homepage: null,
+    language: "Python",
+    stargazersCount: 1,
+    forksCount: 0,
+    isFork: false,
+    pushedAt: "2026-09-05T19:07:52Z",
+    topics: ["fastapi", "langgraph", "postgresql", "redis", "nextjs"],
+  },
+  {
+    id: 5,
+    name: "autonomous-enterprise-operations-worker",
+    fullName: "musi22/autonomous-enterprise-operations-worker",
+    description:
+      "11-node LangGraph enterprise operations worker with deterministic governance boundaries, invoice extraction, idempotent ERP writes, and Playwright E2E verification.",
+    htmlUrl: "https://github.com/musi22/autonomous-enterprise-operations-worker",
+    homepage: "https://autonomous-enterprise-operations-worker.vercel.app",
+    language: "Python",
+    stargazersCount: 0,
+    forksCount: 0,
+    isFork: false,
+    pushedAt: "2026-10-13T16:05:16Z",
+    topics: ["langgraph", "fastapi", "playwright", "nextjs"],
+  },
+  {
+    id: 6,
+    name: "aiagentguard",
+    fullName: "musi22/aiagentguard",
+    description:
+      "Tenant-isolated control plane and fail-closed runtime gateway for AI-agent tool calls with cost/request ceilings, DLP, human approval, and hash-linked audit evidence.",
+    htmlUrl: "https://github.com/musi22/aiagentguard",
+    homepage: null,
+    language: "Python",
+    stargazersCount: 0,
+    forksCount: 0,
+    isFork: false,
+    pushedAt: "2026-09-21T21:48:05Z",
+    topics: ["fastapi", "gateway", "rbac", "terraform", "nextjs"],
+  },
+  {
+    id: 7,
+    name: "developer_portfolio",
+    fullName: "musi22/developer_portfolio",
+    description:
+      "Engineering portfolio and proof-of-work platform built with Next.js App Router, TypeScript, Tailwind CSS v4, and cached GitHub synchronization.",
+    htmlUrl: "https://github.com/musi22/developer_portfolio",
+    homepage: "https://rashmishaw.vercel.app",
+    language: "TypeScript",
+    stargazersCount: 1,
+    forksCount: 0,
+    isFork: false,
+    pushedAt: "2026-12-11T00:00:00Z",
+    topics: ["nextjs", "typescript", "tailwindcss"],
+  },
+];
