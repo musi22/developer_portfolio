@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/",
+  usePathname: () => "/hire",
 }));
 
 describe("SiteHeader Navigation & Theme Toggle", () => {
@@ -16,7 +16,11 @@ describe("SiteHeader Navigation & Theme Toggle", () => {
       </ThemeProvider>
     );
 
-    expect(screen.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /3d world/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /recruiter mode/i })).toHaveAttribute(
+      "href",
+      "/hire"
+    );
     expect(screen.getByRole("link", { name: /projects/i })).toHaveAttribute("href", "/projects");
     expect(screen.getByRole("link", { name: /open source/i })).toHaveAttribute(
       "href",

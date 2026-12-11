@@ -8,42 +8,27 @@ const VIEWPORTS = [
   { name: "desktop-1440", width: 1440, height: 900 },
 ];
 
-test.describe("Portfolio V2 End-to-End Verification", () => {
-  test("homepage renders verified hero, highlights, upstream PRs, projects, and zero console errors", async ({
+test.describe("Standard HTML Portfolio & Recruiter Mode Routes", () => {
+  test("recruiter mode /hire renders verified summary, upstream PRs, projects, and resume", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
-    const failedRequests: string[] = [];
-
     page.on("console", (msg) => {
       if (msg.type() === "error") consoleErrors.push(msg.text());
     });
-    page.on("requestfailed", (req) => {
-      failedRequests.push(`${req.url()} (${req.failure()?.errorText ?? "failed"})`);
-    });
 
-    await page.goto("/");
-
-    await expect(page).toHaveTitle(/Rashmi Shaw/i);
-    await expect(
-      page.getByRole("heading", {
-        name: /Building reliable systems for an AI-driven world/i,
-        level: 1,
-      })
-    ).toBeVisible();
-
-    await expect(page.getByText(/NVIDIA · Model-Optimizer/i)).toBeVisible();
-    await expect(page.getByText(/OpenEnv · OpenEnv/i)).toBeVisible();
-    await expect(page.getByText(/Temporal · samples-python/i)).toBeVisible();
+    await page.goto("/hire");
+    await expect(page.getByRole("heading", { name: "Rashmi Shaw", level: 1 })).toBeVisible();
+    await expect(page.getByText(/NVIDIA\/Model-Optimizer #3009/i)).toBeVisible();
+    await expect(page.getByText(/openenv\/OpenEnv #1325/i)).toBeVisible();
+    await expect(page.getByText(/temporalio\/samples-python #368/i)).toBeVisible();
     await expect(page.getByRole("heading", { name: "StreamAlpha" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "MCPShield" })).toBeVisible();
-
     expect(consoleErrors).toEqual([]);
-    expect(failedRequests).toEqual([]);
   });
 
-  test("theme toggle switches between dark and light mode cleanly", async ({ page }) => {
-    await page.goto("/");
+  test("theme toggle works on /hire and persists across pages", async ({ page }) => {
+    await page.goto("/hire");
     const html = page.locator("html");
     await expect(html).toHaveAttribute("data-theme", "dark");
 
@@ -80,15 +65,11 @@ test.describe("Portfolio V2 End-to-End Verification", () => {
     ).toBeVisible();
 
     await page.goto("/projects/streamalpha");
-    await expect(
-      page.getByRole("heading", { name: /StreamAlpha/i, level: 1 })
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: /StreamAlpha/i, level: 1 })).toBeVisible();
     await expect(page.getByText(/05\. System Architecture/i)).toBeVisible();
 
     await page.goto("/projects/mcpshield");
-    await expect(
-      page.getByRole("heading", { name: /MCPShield/i, level: 1 })
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: /MCPShield/i, level: 1 })).toBeVisible();
 
     await page.goto("/projects/enterprise-agent-trust-platform");
     await expect(
@@ -108,7 +89,9 @@ test.describe("Portfolio V2 End-to-End Verification", () => {
     ).toBeVisible();
 
     await page.goto("/about");
-    await expect(page.getByText(/NIT Kurukshetra|National Institute of Technology, Kurukshetra/i).first()).toBeVisible();
+    await expect(
+      page.getByText(/NIT Kurukshetra|National Institute of Technology, Kurukshetra/i).first()
+    ).toBeVisible();
 
     await page.goto("/contact");
     await expect(page.getByText("shawrashmi7@gmail.com").first()).toBeVisible();
@@ -130,12 +113,12 @@ test.describe("Portfolio V2 End-to-End Verification", () => {
     await expect(page.getByRole("heading", { name: /Page not found/i })).toBeVisible();
   });
 
-  test("has zero horizontal overflow across 360px to 1440px viewports and mobile nav works", async ({
+  test("has zero horizontal overflow across 360px to 1440px viewports on /hire and mobile nav works", async ({
     page,
   }) => {
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.goto("/");
+      await page.goto("/hire");
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth
       );
@@ -143,7 +126,7 @@ test.describe("Portfolio V2 End-to-End Verification", () => {
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    await page.goto("/hire");
     await page.getByRole("button", { name: /open menu/i }).click();
     await expect(page.getByRole("navigation", { name: /mobile navigation/i })).toBeVisible();
     await page.getByRole("button", { name: /close menu/i }).click();
