@@ -1,74 +1,87 @@
 import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { personal } from "@/content/data/personal";
+import { profile } from "@/data/profile";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { AppChrome } from "@/components/layout/AppChrome";
+
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const isPreviewDeployment = process.env.VERCEL_ENV === "preview";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.siteUrl),
   title: {
-    default: `${personal.name} — AI Systems & Backend Engineer`,
-    template: `%s | ${personal.name}`,
+    default: profile.headlineTitle,
+    template: `%s | ${profile.name}`,
   },
-  description: personal.ogDescription,
+  description: profile.heroDescription,
   keywords: [
     "Rashmi Shaw",
-    "AI Systems Engineer",
-    "Backend Engineer",
-    "Agent Systems Engineer",
-    "Applied AI Engineer",
-    "LangGraph",
-    "FastAPI",
-    "Apache Kafka",
-    "Distributed Systems",
-    "AI Safety",
-    "NIT Kurukshetra",
     "Software Engineer",
+    "Backend Engineer",
+    "Distributed Systems",
+    "AI Infrastructure",
+    "FastAPI",
+    "Kafka",
+    "Redpanda",
+    "LangGraph",
+    "Model Context Protocol",
+    "Open Source",
+    "NIT Kurukshetra",
   ],
-  authors: [{ name: personal.name, url: personal.website }],
-  creator: personal.name,
-  metadataBase: new URL(personal.website),
+  authors: [{ name: profile.name, url: profile.siteUrl }],
+  creator: profile.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: personal.website,
-    title: personal.ogTitle,
-    description: personal.ogDescription,
-    siteName: `${personal.name} Portfolio`,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${personal.name} — AI Systems & Backend Engineer`,
-      },
-    ],
+    url: profile.siteUrl,
+    title: profile.headlineTitle,
+    description: profile.heroDescription,
+    siteName: `${profile.name} — Engineering Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: personal.ogTitle,
-    description: personal.ogDescription,
-    images: ["/og-image.png"],
+    title: profile.headlineTitle,
+    description: profile.heroDescription,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: isPreviewDeployment
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
   icons: {
     icon: "/favicon.ico",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050607",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0B1018" },
+    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+  ],
   width: "device-width",
   initialScale: 1,
-  maximumScale: 5,
 };
 
 export default function RootLayout({
@@ -76,49 +89,50 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // JSON-LD Person schema for search engine rich results
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: personal.name,
-    jobTitle: personal.title,
-    url: personal.website,
-    sameAs: [
-      personal.github,
-      personal.linkedin,
-      personal.leetcode,
-    ],
+    name: profile.name,
+    jobTitle: profile.positioning,
+    url: profile.siteUrl,
+    email: `mailto:${profile.email}`,
+    sameAs: [profile.githubUrl, profile.linkedinUrl],
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: personal.education.institution,
+      name: profile.education.institution,
     },
     knowsAbout: [
-      "AI Agent Orchestration",
-      "LangGraph",
+      "Backend Engineering",
       "Distributed Systems",
+      "AI Infrastructure",
+      "Python",
       "FastAPI",
-      "Apache Kafka",
-      "Redis",
+      "Kafka",
+      "Redpanda",
       "PostgreSQL",
-      "Event-Driven Architecture",
+      "Redis",
+      "Model Context Protocol",
+      "LangGraph",
     ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Kolkata",
-      addressCountry: "India",
-    },
   };
 
   return (
-    <html lang="en" className="dark">
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`dark ${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="antialiased bg-[#050607] text-[#F4F4F5] selection:bg-[#61F4DE]/25 selection:text-white" suppressHydrationWarning>
-        {children}
+      <body className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
+        <ThemeProvider>
+          <AppChrome>{children}</AppChrome>
+        </ThemeProvider>
       </body>
     </html>
   );
