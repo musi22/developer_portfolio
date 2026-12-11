@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { ControlInput } from "@/lib/world/types";
 
 interface UseVehicleControlsOptions {
@@ -33,6 +33,24 @@ export function useVehicleControls({
   onHorn,
   onEscape,
 }: UseVehicleControlsOptions) {
+  const callbacksRef = useRef({
+    onInteract,
+    onToggleMap,
+    onRespawn,
+    onHorn,
+    onEscape,
+  });
+
+  useEffect(() => {
+    callbacksRef.current = {
+      onInteract,
+      onToggleMap,
+      onRespawn,
+      onHorn,
+      onEscape,
+    };
+  });
+
   useEffect(() => {
     const resetMovement = () => {
       inputRef.current.forward = false;
@@ -46,7 +64,7 @@ export function useVehicleControls({
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.code === "Escape") {
-        onEscape();
+        callbacksRef.current.onEscape();
         return;
       }
 
@@ -101,16 +119,16 @@ export function useVehicleControls({
           inputRef.current.jump = true;
           break;
         case "Enter":
-          if (!e.repeat) onInteract();
+          if (!e.repeat) callbacksRef.current.onInteract();
           break;
         case "KeyM":
-          if (!e.repeat) onToggleMap();
+          if (!e.repeat) callbacksRef.current.onToggleMap();
           break;
         case "KeyR":
-          if (!e.repeat) onRespawn();
+          if (!e.repeat) callbacksRef.current.onRespawn();
           break;
         case "KeyH":
-          if (!e.repeat) onHorn();
+          if (!e.repeat) callbacksRef.current.onHorn();
           break;
         default:
           break;
@@ -159,14 +177,5 @@ export function useVehicleControls({
       window.removeEventListener("blur", resetMovement);
       resetMovement();
     };
-  }, [
-    inputRef,
-    enabled,
-    hasActiveModal,
-    onInteract,
-    onToggleMap,
-    onRespawn,
-    onHorn,
-    onEscape,
-  ]);
+  }, [inputRef, enabled, hasActiveModal]);
 }

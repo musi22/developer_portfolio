@@ -161,17 +161,17 @@ export function WorldEnvironment({
       <fog attach="fog" args={[isDay ? "#C7D2FE" : "#090D16", 65, 165]} />
 
       {/* Calibrated Lighting */}
-      <ambientLight intensity={isDay ? 0.95 : 0.45} color={isDay ? "#F8FAFC" : "#93C5FD"} />
+      <ambientLight intensity={isDay ? 0.95 : 0.65} color={isDay ? "#F8FAFC" : "#93C5FD"} />
       <hemisphereLight
         args={[
-          isDay ? "#E0E7FF" : "#6366F1",
-          isDay ? "#64748B" : "#0F172A",
-          isDay ? 0.85 : 0.55,
+          isDay ? "#E0E7FF" : "#818CF8",
+          isDay ? "#64748B" : "#1E293B",
+          isDay ? 0.85 : 0.72,
         ]}
       />
       <directionalLight
         position={[42, 65, 36]}
-        intensity={isDay ? 1.7 : 1.05}
+        intensity={isDay ? 1.75 : 1.25}
         color={isDay ? "#FFFBEB" : "#BAE6FD"}
         castShadow={quality.shadows}
         shadow-mapSize-width={quality.shadowMapSize}

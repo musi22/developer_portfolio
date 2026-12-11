@@ -472,7 +472,7 @@ export function EngineeringUniverse({ snapshot }: { snapshot: GitHubSyncSnapshot
               timeOfDay={timeOfDay}
               quality={qualitySettings}
               reducedMotion={reducedMotion}
-              audioEngine={audioRef.current ?? new WorldAudioEngine()}
+              audioRef={audioRef}
               onIntroPhaseChange={handleIntroPhaseChange}
               onHudUpdate={handleHudUpdate}
               onZoneSelect={handleOpenZone}

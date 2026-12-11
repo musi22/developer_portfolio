@@ -5,7 +5,8 @@ import Link from "next/link";
 import { WORLD_ZONES } from "@/lib/world/map";
 import type { ZoneId } from "@/lib/world/types";
 import { profile } from "@/data/profile";
-import { ArrowRight, FileDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, FileDown, Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 
 export function WebGLFallbackView({
   reason,
@@ -61,7 +62,7 @@ export function WebGLFallbackView({
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#263244] bg-[#0B1018] px-3.5 py-2 text-sm text-[#94A3B8] hover:text-white"
             >
-              <Github className="h-4 w-4" aria-hidden="true" />
+              <GithubIcon className="h-4 w-4" />
               <span>GitHub</span>
             </a>
             <a
@@ -70,7 +71,7 @@ export function WebGLFallbackView({
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#263244] bg-[#0B1018] px-3.5 py-2 text-sm text-[#94A3B8] hover:text-white"
             >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              <LinkedinIcon className="h-4 w-4" />
               <span>LinkedIn</span>
             </a>
             <a

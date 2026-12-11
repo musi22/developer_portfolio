@@ -52,7 +52,7 @@ interface UniverseSceneProps {
   timeOfDay: TimeOfDay;
   quality: QualitySettings;
   reducedMotion: boolean;
-  audioEngine: WorldAudioEngine;
+  audioRef: React.MutableRefObject<WorldAudioEngine | null>;
   onIntroPhaseChange: (phase: IntroPhase) => void;
   onHudUpdate: (hud: HudSnapshot) => void;
   onZoneSelect: (zoneId: ZoneId) => void;
@@ -69,7 +69,7 @@ export function UniverseScene({
   timeOfDay,
   quality,
   reducedMotion,
-  audioEngine,
+  audioRef,
   onIntroPhaseChange,
   onHudUpdate,
   onZoneSelect,
@@ -191,7 +191,7 @@ export function UniverseScene({
         WORLD_COLLIDERS
       );
 
-      audioEngine.updateMotor(Math.abs(vehicleRef.current.speed));
+      audioRef.current?.updateMotor(Math.abs(vehicleRef.current.speed));
     }
 
     // Proximity detection + throttled HUD update (~12Hz)
